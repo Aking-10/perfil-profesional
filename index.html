@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<!-- Página de Perfil Profesional de Ariel Patricio Guaña Haro -->
+<!-- Desarrollador de software con enfoque en frontend y backend -->
+<html lang="es">
+<head>
+  <!-- Configuración de metadatos y codificación -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Perfil profesional de Ariel Patricio Guaña Haro, desarrollador de software." />
+  <title>Perfil Profesional | Ariel Guaña</title>
+  <!-- Estilos CSS interno -->
+  <style>
+    /* ==================== ESTILOS GLOBALES ==================== */
+    /* Reset de márgenes y padding, configuración de fuente por defecto */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* Desplazamiento suave en la página */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Estilos base del cuerpo: fondo claro y color de texto oscuro */
+    body {
+      background: #f4f7fb;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    /* ==================== ENCABEZADO ==================== */
+    /* Encabezado con gradiente azul, color blanco y espaciado */
+    header {
+      background: linear-gradient(135deg, #163b73, #2f67b2);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    /* Título principal del perfil */
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    /* Descripción bajo el título */
+    header p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+
+    /* ==================== NAVEGACIÓN ==================== */
+    /* Barra de navegación fija en la parte superior */
+    nav {
+      background: #0f2c57;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    /* Lista de navegación: flexbox centrado */
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Estilos de enlaces en la navegación */
+    nav ul li a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 16px 20px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    /* Efecto hover en los enlaces de navegación */
+    nav ul li a:hover {
+      background: #1d4f91;
+    }
+
+    /* ==================== CONTENEDOR PRINCIPAL ==================== */
+    /* Contenedor con ancho máximo y centrado */
+    .container {
+      width: min(1100px, 90%);
+      margin: 40px auto;
+    }
+
+    /* ==================== SECCIONES ==================== */
+    /* Estilos para cada sección: fondo blanco, sombra y espaciado */
+    section {
+      background: white;
+      margin-bottom: 25px;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Títulos de secciones con línea inferior */
+    h2 {
+      color: #163b73;
+      margin-bottom: 18px;
+      border-bottom: 3px solid #dbe7f7;
+      padding-bottom: 8px;
+    }
+
+    /* Párrafos en secciones de about y contact */
+    .about p,
+    .contact p {
+      margin-bottom: 12px;
+    }
+
+    /* ==================== HABILIDADES (SKILLS) ==================== */
+    /* Contenedor de habilidades: flexbox envolvente */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    /* Etiqueta individual de habilidad: pillbox con color azul */
+    .skill {
+      background: #e8f0fb;
+      color: #163b73;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+
+    /* ==================== EXPERIENCIA Y PORTAFOLIO ==================== */
+    /* Elementos de experiencia y portafolio con borde izquierdo */
+    .experience-item,
+    .portfolio-item {
+      border-left: 5px solid #2f67b2;
+      padding-left: 18px;
+      margin-bottom: 24px;
+    }
+
+    /* Títulos en experiencia y portafolio */
+    .experience-item h3,
+    .portfolio-item h3 {
+      color: #0f2c57;
+      margin-bottom: 8px;
+    }
+
+    /* Listas en experiencia y portafolio */
+    .experience-item ul,
+    .portfolio-item ul {
+      padding-left: 20px;
+    }
+
+    /* ==================== GRID DE PORTAFOLIO ==================== */
+    /* Grid responsivo para proyectos del portafolio */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    /* Tarjeta para cada proyecto del portafolio */
+    .card {
+      background: #f8fbff;
+      border: 1px solid #d9e6f7;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    /* Imagen en tarjetas de portafolio */
+    .card img {
+      width: 100%;
+      max-width: 200px;
+      height: auto;
+      display: block;
+      margin: 0 auto 16px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    /* ==================== FORMULARIO DE CONTACTO ==================== */
+    /* Contenedor del formulario: grid vertical */
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    /* Grupo de formulario: contenedor vertical para label e input */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Etiqueta del formulario */
+    label {
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #163b73;
+    }
+
+    /* Estilos comunes para inputs y textarea */
+    input,
+    textarea {
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    /* Estilos de focus en inputs: borde azul y sombra */
+    input:focus,
+    textarea:focus {
+      outline: 2px solid #93c5fd;
+      border-color: #2f67b2;
+    }
+
+    /* ==================== BOTÓN DE ENVÍO ==================== */
+    /* Botón del formulario con color azul oscuro */
+    button {
+      background: #163b73;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    /* Efecto hover en el botón */
+    button:hover {
+      background: #0f2c57;
+    }
+
+    /* ==================== FOOTER ==================== */
+    /* Pie de página con fondo oscuro */
+    footer {
+      text-align: center;
+      padding: 25px 20px;
+      background: #0f2c57;
+      color: white;
+      margin-top: 30px;
+    }
+
+    /* ==================== DISEÑO RESPONSIVO ==================== */
+    /* Media query para pantallas menores a 768px (tablets y móviles) */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      nav ul li a {
+        padding: 12px 14px;
+      }
+
+      section {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================= ENCABEZADO =======================
+       Sección superior con título, subtítulo y tecnologías principales
+  -->
+  <header>
+    <h1>Ariel Patricio Guaña Haro</h1>
+    <p>
+      Desarrollador de software y estudiante de Ingeniería en Software,
+      con enfoque en desarrollo web frontend y backend.
+    </p>
+    <p>
+      React • Next.js • JavaScript • Python • APIs REST • PostgreSQL
+    </p>
+  </header>
+
+  <!-- ======================= NAVEGACIÓN =======================
+       Barra de navegación pegajosa con enlaces a las secciones principales
+  -->
+  <nav>
+    <ul>
+      <li><a href="#about">¿Quién soy yo?</a></li>
+      <li><a href="#experience">Experiencia Laboral</a></li>
+      <li><a href="#portfolio">Portafolio</a></li>
+      <li><a href="#contact">Contáctame</a></li>
+    </ul>
+  </nav>
+
+  <!-- ======================= CONTENIDO PRINCIPAL =======================
+       Contenedor principal con todas las secciones del perfil
+  -->
+  <main class="container">
+    <!-- ========== SECCIÓN: ACERCA DE MÍ ==========
+         Descripción personal y habilidades técnicas destacadas
+    -->
+    <section id="about" class="about">
+      <h2>¿Quién soy yo?</h2>
+      <p>
+        Soy un desarrollador de software y estudiante de Ingeniería en Software
+        en la Escuela Politécnica Nacional. Me enfoco en el desarrollo web
+        frontend y backend, integrando interfaces modernas con lógica funcional
+        y bases de datos relacionales.
+      </p>
+      <p>
+        Me caracterizo por el aprendizaje rápido, la proactividad y el trabajo
+        colaborativo en proyectos de desarrollo. Además, tengo interés en crear
+        soluciones tecnológicas profesionales, escalables y visualmente atractivas.
+      </p>
+
+      <!-- Lista de habilidades principales con etiquetas visuales -->
+      <div class="skills">
+        <span class="skill">React / Next.js</span>
+        <span class="skill">JavaScript / Python</span>
+        <span class="skill">HTML / CSS / Tailwind</span>
+        <span class="skill">APIs REST</span>
+        <span class="skill">PostgreSQL</span>
+        <span class="skill">Git / GitHub</span>
+      </div>
+    </section>
+
+    <!-- ========== SECCIÓN: EXPERIENCIA LABORAL ==========
+         Descripción de proyectos y experiencias profesionales
+    -->
+    <section id="experience">
+      <h2>Experiencia Laboral</h2>
+
+      <!-- Experiencia 1: Desarrollo Frontend/Backend general -->
+      <div class="experience-item">
+        <h3>Desarrollador Frontend / Backend</h3>
+        <ul>
+          <li>Desarrollo de aplicaciones web utilizando React y Next.js.</li>
+          <li>Integración de APIs REST y manejo de datos desde backend.</li>
+          <li>Participación en proyectos académicos y personales aplicando buenas prácticas de desarrollo.</li>
+        </ul>
+      </div>
+
+      <!-- Experiencia 2: Sistema de predicción de stock "Planink" -->
+      <div class="experience-item">
+        <h3>Planink – Sistema de Predicción de Stock</h3>
+        <ul>
+          <li>Desarrollo de un sistema para análisis y predicción de inventario.</li>
+          <li>Implementación de modelos para estimar consumo, stock y pedidos.</li>
+          <li>Uso de datos históricos para apoyar la toma de decisiones.</li>
+        </ul>
+      </div>
+
+      <!-- Experiencia 3: Plataforma de logística "Navixfy" -->
+      <div class="experience-item">
+        <h3>Navixfy – Plataforma de Gestión Logística E-Commerce</h3>
+        <ul>
+          <li>Desarrollo de plataforma web para gestión de transporte internacional.</li>
+          <li>Consumo e integración de APIs para logística marítima, aérea y terrestre.</li>
+          <li>Centralización y visualización de datos de importación y operaciones.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== SECCIÓN: PORTAFOLIO ==========
+         Proyectos destacados del portafolio con descripción y características
+    -->
+    <section id="portfolio">
+      <h2>Portafolio</h2>
+      <!-- Grid responsivo para mostrar los proyectos destacados -->
+      <div class="portfolio-grid">
+        <!-- Proyecto 1: Planink - Sistema de predicción de stock -->
+        <article class="card portfolio-item">
+          <img src="img/LogoPlannink.png" alt="Logo de Planink">
+          <h3>Planink</h3>
+          <p>Sistema para análisis y predicción de stock enfocado en apoyar la gestión de inventarios.</p>
+          <ul>
+            <li>Predicción de consumo</li>
+            <li>Análisis de stock</li>
+            <li>Apoyo a decisiones de compra</li>
+          </ul>
+        </article>
+
+        <!-- Proyecto 2: Navixfy - Plataforma de logística e-commerce -->
+        <article class="card portfolio-item">
+          <img src="img/LogoNafixfy.png" alt="Logo de Navixfy">
+          <h3>Navixfy</h3>
+          <p>Plataforma logística e-commerce para gestionar transporte internacional y visualizar operaciones.</p>
+          <ul>
+            <li>Integración de APIs</li>
+            <li>Gestión logística</li>
+            <li>Visualización de datos</li>
+          </ul>
+        </article>
+
+        <!-- Proyecto 3: Enlace a perfil de GitHub con más proyectos -->
+        <article class="card portfolio-item">
+          <img src="img/FotoPerfil.png" alt="Foto de perfil de Ariel">
+          <h3>Mi perfil en GitHub</h3>
+          <p>
+            Puedes revisar más proyectos y repositorios en mi GitHub:
+            <a href="https://github.com/Aking-10" target="_blank">github.com/Aking-10</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== SECCIÓN: CONTACTO ==========
+         Información de contacto y formulario con validaciones
+    -->
+    <section id="contact" class="contact">
+      <h2>Contáctame</h2>
+      <!-- Información de contacto directo -->
+      <p><strong>Teléfono:</strong> 0964008616</p>
+      <p><strong>Correo:</strong> arielpatricioguana@gmail.com</p>
+      <p><strong>Portafolio:</strong> <a href="https://aking-10.github.io" target="_blank">aking-10.github.io</a></p>
+
+      <!-- Formulario de contacto con validaciones HTML5 -->
+      <form>
+        <!-- Campo de Nombre: texto requerido, entre 3 y 50 caracteres -->
+        <div class="form-group">
+          <label for="name">Nombre <span aria-label="requerido">*</span></label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            placeholder="Ingresa tu nombre completo"
+            required 
+            minlength="3" 
+            maxlength="50"
+            autocomplete="name"
+            aria-required="true"
+            aria-describedby="name-help"
+          />
+          <small id="name-help" style="color: #666; font-size: 0.9rem;">Mínimo 3 caracteres, máximo 50</small>
+        </div>
+
+        <!-- Campo de Email: validación de email requerida -->
+        <div class="form-group">
+          <label for="email">Correo electrónico <span aria-label="requerido">*</span></label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="ejemplo@correo.com"
+            required 
+            autocomplete="email"
+            aria-required="true"
+            aria-describedby="email-help"
+          />
+          <small id="email-help" style="color: #666; font-size: 0.9rem;">Ingresa un correo válido (ej: usuario@dominio.com)</small>
+        </div>
+
+        <!-- Campo de Teléfono: solo números, 10 dígitos exactamente -->
+        <div class="form-group">
+          <label for="phone">Teléfono <span aria-label="requerido">*</span></label>
+          <input 
+            type="tel" 
+            id="phone" 
+            name="phone" 
+            placeholder="0999999999"
+            pattern="[0-9]{10}" 
+            required
+            inputmode="numeric"
+            autocomplete="tel"
+            aria-required="true"
+            aria-describedby="phone-help"
+          />
+          <small id="phone-help" style="color: #666; font-size: 0.9rem;">Teléfono ecuatoriano: 10 dígitos numéricos (ej: 0964008616)</small>
+        </div>
+
+        <!-- Campo de Asunto: texto requerido, entre 5 y 100 caracteres -->
+        <div class="form-group">
+          <label for="subject">Asunto <span aria-label="requerido">*</span></label>
+          <input 
+            type="text" 
+            id="subject" 
+            name="subject" 
+            placeholder="Motivo del mensaje"
+            required 
+            minlength="5"
+            maxlength="100"
+            aria-required="true"
+            aria-describedby="subject-help"
+          />
+          <small id="subject-help" style="color: #666; font-size: 0.9rem;">Mínimo 5 caracteres, máximo 100</small>
+        </div>
+
+        <!-- Campo de Mensaje: textarea requerido, entre 10 y 1000 caracteres -->
+        <div class="form-group">
+          <label for="message">Mensaje <span aria-label="requerido">*</span></label>
+          <textarea 
+            id="message" 
+            name="message" 
+            rows="5" 
+            placeholder="Escribe tu mensaje aquí..." 
+            required 
+            minlength="10"
+            maxlength="1000"
+            aria-required="true"
+            aria-describedby="message-help"
+          ></textarea>
+          <small id="message-help" style="color: #666; font-size: 0.9rem;">Mínimo 10 caracteres, máximo 1000</small>
+        </div>
+
+        <!-- Botón de envío del formulario -->
+        <button type="submit" aria-label="Enviar mensaje de contacto">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ======================= PIE DE PÁGINA =======================
+       Información de copyright y cierre del documento
+  -->
+  <footer>
+    <p>© 2026 Ariel Patricio Guaña Haro | Perfil Profesional</p>
+  </footer>
+</body>
+</html>
